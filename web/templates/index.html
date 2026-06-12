@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pathfinder UCD Modern</title>
+  <link rel="stylesheet" href="/static/app.css?v=20260611a" onerror="this.onerror=null;this.href='../static/app.css';">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="session-sidebar" aria-label="Chat history">
+      <div class="sidebar-header">
+        <div>
+          <div class="eyebrow">Pathfinder UCD</div>
+          <h2>Chats</h2>
+        </div>
+        <button id="newChatBtn" class="icon-btn" type="button" title="New chat" aria-label="New chat">+</button>
+      </div>
+      <div id="sessionList" class="session-list"></div>
+    </aside>
+    <section class="chat-pane">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Pathfinder UCD</div>
+          <h1>Academic advising chat</h1>
+        </div>
+      </header>
+
+      <div id="messages" class="messages"></div>
+
+      <footer class="composer">
+        <div class="composer-row">
+          <textarea id="messageInput" rows="1" placeholder="Message Pathfinder UCD..."></textarea>
+          <button id="sendBtn" type="button">Send</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="/static/app.js?v=20260611a" onerror="this.onerror=null;this.src='../static/app.js';"></script>
+</body>
+</html>
