@@ -1,5 +1,20 @@
 # Pathfinder UCD Modern
 
+## License / Usage
+
+This repository is source-available for viewing, learning, review, and feedback
+only. It is not open source.
+
+Forks and pull requests are allowed only for proposing changes back to this
+project. Commercial use, redistribution, public deployment by others, derivative
+works, paid services, monetized products, and removal of attribution are not
+permitted without prior written permission from the author.
+
+Any permitted reference, discussion, review, or study must credit the original
+author: j rz.
+
+See [LICENSE](LICENSE) for the full terms.
+
 Pathfinder UCD is a Flask-based UC Davis academic advising chat app. It answers
 questions using local SQLite/text data and an OpenAI-compatible LLM provider
 configured privately through environment variables.
