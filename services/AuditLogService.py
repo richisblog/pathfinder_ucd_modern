@@ -1,4 +1,5 @@
 import json
+import logging
 import threading
 import uuid
 from copy import deepcopy
@@ -9,6 +10,8 @@ from typing import Any
 from pathfinder_ucd_modern.core.config import AUDIT_LOG_MAX_VALUE_CHARS, LOG_ROOT
 from pathfinder_ucd_modern.services.CalendarQueryService import pacific_now
 
+
+LOGGER = logging.getLogger(__name__)
 
 SENSITIVE_KEYS = {
     "authorization",
@@ -46,13 +49,16 @@ class AuditLogService:
         )
 
     def write(self, entry: dict[str, Any]) -> None:
-        self.log_root.mkdir(parents=True, exist_ok=True)
-        path = self.log_root / f"chat_audit-{pacific_now().strftime('%Y-%m-%d')}.jsonl"
-        safe_entry = redact_and_bound(entry)
-        line = json.dumps(safe_entry, ensure_ascii=False, separators=(",", ":"))
-        with self._lock:
-            with path.open("a", encoding="utf-8") as handle:
-                handle.write(line + "\n")
+        try:
+            self.log_root.mkdir(parents=True, exist_ok=True)
+            path = self.log_root / f"chat_audit-{pacific_now().strftime('%Y-%m-%d')}.jsonl"
+            safe_entry = redact_and_bound(entry)
+            line = json.dumps(safe_entry, ensure_ascii=False, separators=(",", ":"))
+            with self._lock:
+                with path.open("a", encoding="utf-8") as handle:
+                    handle.write(line + "\n")
+        except OSError as exc:
+            LOGGER.warning("Audit log write failed: %s", exc)
 
 
 class ChatAuditTrace:
