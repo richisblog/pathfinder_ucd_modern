@@ -5,6 +5,18 @@
 # Prompt / instruction notes
 /rmp查询使用教程.md
 
+# Private provider-specific implementation
+/services/DeepseekChatService.py
+
+# Private data-collection/import pipeline; keep local only
+/clients/RmpClient.py
+/repositories/RmpJsonRepository.py
+/repositories/RmpSqliteRepository.py
+/scripts/import_rmp_json_to_sqlite.py
+/scripts/scrape_rmp_ucd.py
+/services/RmpScrapeService.py
+/tools/RmpParse.py
+
 # Python cache
 __pycache__/
 *.pyc
